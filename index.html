@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7fb" />
+  <title>Daylight — To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daylight home">
+        <span class="brand-mark">✳</span>
+        <span>daylight<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Task views">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span> All tasks <span class="nav-count" id="allNavCount">0</span></button>
+        <button class="nav-item" data-view="pending"><span class="nav-icon">◷</span> Upcoming</button>
+        <button class="nav-item" data-view="completed"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+
+      <div class="sidebar-label priority-label">PRIORITY</div>
+      <div class="priority-nav">
+        <button class="priority-link" data-priority="High"><i class="priority-dot high"></i> High</button>
+        <button class="priority-link" data-priority="Medium"><i class="priority-dot medium"></i> Medium</button>
+        <button class="priority-link" data-priority="Low"><i class="priority-dot low"></i> Low</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark">✦</span>
+          <p>A little progress each day adds up to big results.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">Y</div>
+          <div><strong>Your workspace</strong><small>Personal planner</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">All tasks</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="top-avatar">Y</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" id="greeting">YOUR PERSONAL SPACE</p>
+          <h1>Make today <span>count.</span></h1>
+          <p class="welcome-subtitle">A clear mind starts with a clear plan. Let's get things done.</p>
+        </div>
+        <button class="primary-button" id="openAddBtn"><span>＋</span> Add new task</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card stat-total">
+          <div class="stat-top"><span>Total tasks</span><span class="stat-icon">▤</span></div>
+          <div class="stat-number" id="totalCount">0</div>
+          <div class="stat-caption">Tasks in your workspace</div>
+        </article>
+        <article class="stat-card stat-completed">
+          <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+          <div class="stat-number" id="completedCount">0</div>
+          <div class="stat-caption">Look at you go!</div>
+        </article>
+        <article class="stat-card stat-pending">
+          <div class="stat-top"><span>Pending</span><span class="stat-icon">◷</span></div>
+          <div class="stat-number" id="pendingCount">0</div>
+          <div class="stat-caption">Still on your list</div>
+        </article>
+        <article class="stat-card stat-overdue">
+          <div class="stat-top"><span>Overdue</span><span class="stat-icon">!</span></div>
+          <div class="stat-number" id="overdueCount">0</div>
+          <div class="stat-caption">Needs your attention</div>
+        </article>
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-copy">
+          <div><span class="progress-title">Your progress</span><span class="progress-subtitle" id="progressText">You're just getting started.</span></div>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">STAY ON TRACK</p>
+            <h2 id="listHeading">Your tasks <span id="visibleCount">0</span></h2>
+          </div>
+          <div class="list-tools">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks"></label>
+            <select id="sortSelect" aria-label="Sort tasks">
+              <option value="created">Recently added</option>
+              <option value="due-asc">Due date: earliest</option>
+              <option value="due-desc">Due date: latest</option>
+              <option value="priority">Priority: high to low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-view="all">All tasks</button>
+            <button class="filter-tab" data-view="pending">Pending</button>
+            <button class="filter-tab" data-view="completed">Completed</button>
+          </div>
+          <select id="priorityFilter" aria-label="Filter by priority">
+            <option value="all">All priorities</option>
+            <option value="High">High priority</option>
+            <option value="Medium">Medium priority</option>
+            <option value="Low">Low priority</option>
+          </select>
+        </div>
+
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer"><span>Made for a more focused you.</span><span>✦ &nbsp; One task at a time</span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div><p class="eyebrow">PLAN YOUR DAY</p><h2 id="modalTitle">Create a task</h2></div>
+        <button class="icon-button" id="closeModalBtn" aria-label="Close dialog">×</button>
+      </div>
+      <form id="taskForm">
+        <label class="field-label" for="taskTitle">Task title <span>*</span></label>
+        <input id="taskTitle" class="form-control" type="text" maxlength="90" placeholder="e.g. Finish project documentation" required>
+        <label class="field-label" for="taskDescription">Description <small>Optional</small></label>
+        <textarea id="taskDescription" class="form-control" rows="3" maxlength="300" placeholder="Add a few details about this task..."></textarea>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="field-label" for="taskPriority">Priority</label>
+            <select id="taskPriority" class="form-control">
+              <option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="taskDueDate">Due date</label>
+            <input id="taskDueDate" class="form-control" type="date">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-button" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="primary-button" id="saveTaskBtn">Create task <span>→</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
